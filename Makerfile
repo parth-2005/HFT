@@ -1,0 +1,13 @@
+CC = g++
+CFLAGS = -std=c++11 -O3 -Wall
+
+all: server generator
+
+server: MarketServer.cpp MatchingEngine.h common.h
+	$(CC) $(CFLAGS) -o server MarketServer.cpp
+
+generator: Generator.cpp common.h
+	$(CC) $(CFLAGS) -o generator Generator.cpp
+
+clean:
+	rm -f server generator
